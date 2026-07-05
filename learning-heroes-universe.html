@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hero Universe | Learning Heroes — From Zero to Hero</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-deep:#05060f;
+  --bg-dark:#080c1a;
+  --bg-card:#0b1025;
+  --blue:#2563eb;
+  --cyan:#00d4ff;
+  --cyan2:#00b4d8;
+  --purple:#7c3aed;
+  --gold:#f0b429;
+  --gold2:#e88c0a;
+  --green:#10b981;
+  --white:#ffffff;
+  --text-muted:rgba(255,255,255,0.52);
+  --text-dim:rgba(255,255,255,0.35);
+  --border-blue:rgba(0,180,255,0.18);
+  --border-purple:rgba(124,58,237,0.25);
+}
+html,body{width:100%;min-height:100vh;background:var(--bg-deep);color:var(--white);font-family:'Manrope',sans-serif;overflow-x:hidden}
+
+/* ─── BACKGROUND ─── */
+.lh-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(37,99,235,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(124,58,237,0.10) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(0,212,255,0.05) 0%, transparent 60%),
+    var(--bg-deep)
+}
+.lh-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(0,180,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,180,255,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 100% 100% at 50% 0%, black 0%, transparent 80%)
+}
+
+/* ─── NAV ─── */
+.lh-nav{position:relative;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 60px;height:68px;
+  background:rgba(5,6,15,0.85);backdrop-filter:blur(20px);
+  border-bottom:.5px solid var(--border-blue)}
+.lh-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.lh-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,#2563eb,#00d4ff);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 16px rgba(0,180,255,0.4)}
+.lh-logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:#fff}
+.lh-logo-sub{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-top:1px}
+.lh-nav-links{display:flex;align-items:center;gap:36px}
+.lh-nav-links a{color:var(--text-muted);text-decoration:none;font-size:14px;font-weight:500;letter-spacing:0.3px;transition:color .2s}
+.lh-nav-links a:hover{color:#fff}
+.lh-nav-cta{display:flex;align-items:center;gap:12px}
+.lh-btn-login{background:transparent;border:.5px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.8);padding:9px 20px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none}
+.lh-btn-login:hover{border-color:var(--cyan);color:#fff}
+.lh-btn-enter{background:linear-gradient(135deg,#2563eb,#00d4ff);color:#fff;border:none;padding:10px 22px;border-radius:50px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(0,150,255,0.4);transition:all .2s;text-decoration:none}
+.lh-btn-enter:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(0,150,255,0.55)}
+
+/* ─── TICKER ─── */
+.lh-ticker{width:100%;height:38px;background:rgba(0,10,30,0.6);border-bottom:.5px solid rgba(0,200,255,0.15);overflow:hidden;display:flex;align-items:center;position:relative;z-index:99}
+.lh-ticker::before,.lh-ticker::after{content:'';position:absolute;top:0;width:100px;height:100%;z-index:2;pointer-events:none}
+.lh-ticker::before{left:0;background:linear-gradient(90deg,rgba(5,6,15,.95),transparent)}
+.lh-ticker::after{right:0;background:linear-gradient(270deg,rgba(5,6,15,.95),transparent)}
+.lh-ticker-track{display:flex;align-items:center;white-space:nowrap;animation:lh-tick 30s linear infinite}
+@keyframes lh-tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.lh-tick-item{display:inline-flex;align-items:center;gap:10px;padding:0 36px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.7);letter-spacing:0.3px}
+.lh-tick-item em{font-style:normal;color:var(--cyan)}
+.lh-tick-sep{color:rgba(0,200,255,0.35);font-size:12px}
+
+/* ─── HERO ─── */
+.lh-hero{position:relative;z-index:5;padding:90px 60px 70px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.lh-hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(37,99,235,0.15);border:.5px solid rgba(0,180,255,0.35);padding:7px 18px;border-radius:50px;margin-bottom:32px}
+.lh-badge-dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 8px var(--cyan);animation:lh-pulse 1.8s infinite}
+@keyframes lh-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.lh-hero-badge span{font-size:11px;color:var(--cyan);font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.lh-hero-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(46px,6.5vw,80px);line-height:1.02;letter-spacing:-2px;color:#fff;max-width:900px;margin-bottom:10px}
+.lh-hero-title em{font-style:normal;background:linear-gradient(120deg,#2563eb,#00d4ff,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 30px rgba(0,200,255,0.35))}
+.lh-hero-sub{font-size:18px;color:var(--text-muted);line-height:1.75;max-width:600px;margin:20px auto 44px}
+.lh-hero-sub strong{color:rgba(255,255,255,0.88);font-weight:700}
+.lh-hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:70px}
+.lh-btn-primary{background:linear-gradient(135deg,#1d4ed8,#00b4d8);color:#fff;border:none;padding:15px 32px;border-radius:50px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 32px rgba(0,150,255,0.45);transition:all .2s;display:inline-flex;align-items:center;gap:9px;text-decoration:none;letter-spacing:0.2px;position:relative;overflow:hidden}
+.lh-btn-primary::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);animation:lh-shimmer 2.5s infinite}
+@keyframes lh-shimmer{0%{left:-100%}100%{left:200%}}
+.lh-btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 44px rgba(0,150,255,0.6)}
+.lh-btn-outline{background:transparent;color:var(--cyan);border:1.5px solid var(--cyan);padding:15px 32px;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+.lh-btn-outline:hover{background:rgba(0,212,255,0.08);box-shadow:0 0 24px rgba(0,212,255,0.3)}
+
+/* ─── STATS BAR ─── */
+.lh-stats{position:relative;z-index:5;display:flex;justify-content:center;gap:0;margin:0 60px 80px;border:.5px solid var(--border-blue);border-radius:20px;background:rgba(11,16,37,0.7);backdrop-filter:blur(20px);overflow:hidden}
+.lh-stat{flex:1;padding:30px 20px;text-align:center;border-right:.5px solid var(--border-blue);position:relative}
+.lh-stat:last-child{border-right:none}
+.lh-stat-num{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;color:#fff;line-height:1;display:block}
+.lh-stat-num em{font-style:normal;background:linear-gradient(120deg,#00d4ff,#2563eb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.lh-stat-lbl{font-size:12px;color:var(--text-muted);font-weight:600;letter-spacing:0.5px;margin-top:7px;display:block}
+
+/* ─── SECTION LABEL ─── */
+.lh-sec-label{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(0,212,255,0.7);margin-bottom:16px}
+.lh-sec-label::before{content:'';width:22px;height:1.5px;background:linear-gradient(90deg,#2563eb,#00d4ff);flex-shrink:0}
+.lh-sec-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-1px;color:#fff;margin-bottom:14px}
+.lh-sec-title em{font-style:normal;background:linear-gradient(120deg,#00d4ff,#2563eb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.lh-sec-desc{font-size:16px;color:var(--text-muted);line-height:1.75;max-width:580px}
+
+/* ─── PROGRAMS SECTION ─── */
+.lh-programs{position:relative;z-index:5;padding:0 60px 90px}
+.lh-programs-header{margin-bottom:52px}
+.lh-prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+/* Card base */
+.lh-card{position:relative;border-radius:22px;padding:38px 30px 34px;display:flex;flex-direction:column;gap:0;cursor:pointer;text-decoration:none;transition:transform .3s cubic-bezier(.22,.68,0,1.2),box-shadow .3s;min-height:480px;isolation:isolate;overflow:hidden}
+.lh-card:hover{transform:translateY(-7px) scale(1.01)}
+.lh-card-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.lh-card-circuit{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.12;background-size:30px 30px;mask-image:radial-gradient(ellipse 80% 80% at 50% 30%,black 0%,transparent 100%)}
+.lh-card-shimmer{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(120deg,transparent 0%,transparent 30%,rgba(255,255,255,0.05) 50%,transparent 70%,transparent 100%);background-size:200% 100%;animation:lh-card-sweep 3.8s linear infinite}
+@keyframes lh-card-sweep{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.lh-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:22px 22px 0 0;transform:scaleX(0);transition:transform .4s ease}
+.lh-card:hover::after{transform:scaleX(1)}
+
+/* IA HEROES — electric blue */
+.lh-card-ia{background:#060d20;border:1px solid rgba(37,99,235,0.25)}
+.lh-card-ia:hover{box-shadow:0 24px 70px rgba(37,99,235,0.3),0 0 0 1px rgba(0,180,255,0.3)}
+.lh-card-ia .lh-card-bg{background:radial-gradient(ellipse 140% 60% at 50% 0%,rgba(37,99,235,0.45) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 100% 100%,rgba(0,100,200,0.3) 0%,transparent 60%)}
+.lh-card-ia .lh-card-circuit{background-image:linear-gradient(rgba(0,180,255,0.5) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,255,0.5) 1px,transparent 1px)}
+.lh-card-ia::after{background:linear-gradient(90deg,transparent,#00d4ff,transparent)}
+.lh-card-ia .lh-card-badge{background:rgba(37,99,235,0.18);border:1px solid rgba(0,180,255,0.45);color:#60d0ff}
+.lh-card-ia .lh-card-badge-dot{background:var(--cyan);box-shadow:0 0 7px var(--cyan)}
+.lh-card-ia .lh-card-title em{background:linear-gradient(120deg,#60d0ff,#2563eb,#40c4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.lh-card-ia .lh-card-tag{background:rgba(37,99,235,0.12);border:.5px solid rgba(0,180,255,0.28);color:rgba(100,200,255,0.9)}
+.lh-card-ia .lh-card-cta{background:linear-gradient(135deg,#1d4ed8,#00b4d8);box-shadow:0 6px 24px rgba(0,150,255,0.45)}
+.lh-card-ia:hover .lh-card-cta{box-shadow:0 10px 40px rgba(0,150,255,0.65)}
+
+/* CRYPTO HEROES — gold/amber */
+.lh-card-crypto{background:#100c02;border:1px solid rgba(240,180,41,0.2)}
+.lh-card-crypto:hover{box-shadow:0 24px 70px rgba(240,180,41,0.2),0 0 0 1px rgba(240,180,41,0.3)}
+.lh-card-crypto .lh-card-bg{background:radial-gradient(ellipse 140% 60% at 50% 0%,rgba(200,140,10,0.4) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 0% 100%,rgba(150,90,0,0.3) 0%,transparent 60%)}
+.lh-card-crypto .lh-card-circuit{background-image:linear-gradient(rgba(240,180,41,0.4) 1px,transparent 1px),linear-gradient(90deg,rgba(240,180,41,0.4) 1px,transparent 1px)}
+.lh-card-crypto::after{background:linear-gradient(90deg,transparent,#f0b429,transparent)}
+.lh-card-crypto .lh-card-badge{background:rgba(200,134,10,0.18);border:1px solid rgba(240,180,41,0.45);color:#fcd34d}
+.lh-card-crypto .lh-card-badge-dot{background:var(--gold);box-shadow:0 0 7px var(--gold)}
+.lh-card-crypto .lh-card-title em{background:linear-gradient(120deg,#fcd34d,#f0b429,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.lh-card-crypto .lh-card-tag{background:rgba(200,134,10,0.12);border:.5px solid rgba(240,180,41,0.28);color:rgba(252,211,77,0.9)}
+.lh-card-crypto .lh-card-cta{background:linear-gradient(135deg,#c8860a,#f0c040,#e8a020);color:#0a0500;box-shadow:0 6px 24px rgba(212,160,23,0.45)}
+.lh-card-crypto:hover .lh-card-cta{box-shadow:0 10px 40px rgba(240,192,64,0.6)}
+
+/* TRADING HEROES — purple/violet */
+.lh-card-trading{background:#0a0618;border:1px solid rgba(124,58,237,0.25)}
+.lh-card-trading:hover{box-shadow:0 24px 70px rgba(124,58,237,0.28),0 0 0 1px rgba(139,92,246,0.3)}
+.lh-card-trading .lh-card-bg{background:radial-gradient(ellipse 140% 60% at 50% 0%,rgba(124,58,237,0.45) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 100% 100%,rgba(90,20,200,0.3) 0%,transparent 60%)}
+.lh-card-trading .lh-card-circuit{background-image:linear-gradient(rgba(139,92,246,0.45) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,0.45) 1px,transparent 1px)}
+.lh-card-trading::after{background:linear-gradient(90deg,transparent,#8b5cf6,transparent)}
+.lh-card-trading .lh-card-badge{background:rgba(124,58,237,0.18);border:1px solid rgba(139,92,246,0.45);color:#c4b5fd}
+.lh-card-trading .lh-card-badge-dot{background:#8b5cf6;box-shadow:0 0 7px #7c3aed}
+.lh-card-trading .lh-card-title em{background:linear-gradient(120deg,#c4b5fd,#8b5cf6,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.lh-card-trading .lh-card-tag{background:rgba(124,58,237,0.12);border:.5px solid rgba(139,92,246,0.28);color:rgba(196,181,253,0.9)}
+.lh-card-trading .lh-card-cta{background:linear-gradient(135deg,#5b21b6,#7c3aed,#8b5cf6);box-shadow:0 6px 24px rgba(124,58,237,0.45)}
+.lh-card-trading:hover .lh-card-cta{box-shadow:0 10px 40px rgba(124,58,237,0.65)}
+
+/* Card internals */
+.lh-card-badge{position:relative;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:5px 14px;border-radius:100px;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;width:fit-content;margin-bottom:22px}
+.lh-card-badge-dot{width:5px;height:5px;border-radius:50%;animation:lh-pulse 1.8s infinite;flex-shrink:0}
+.lh-card-icon{position:relative;z-index:2;font-size:44px;margin-bottom:18px;display:block;filter:drop-shadow(0 0 16px rgba(255,255,255,0.1))}
+.lh-card-title{position:relative;z-index:2;font-family:'Syne',sans-serif;font-weight:900;font-size:clamp(28px,3.2vw,38px);line-height:1.0;color:#fff;letter-spacing:-0.5px;margin-bottom:6px}
+.lh-card-title em{font-style:normal}
+.lh-card-subtitle{position:relative;z-index:2;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:16px}
+.lh-card-desc{position:relative;z-index:2;font-size:13.5px;color:rgba(255,255,255,0.5);line-height:1.75;margin-bottom:22px;flex:1}
+.lh-card-desc strong{color:rgba(255,255,255,0.85);font-weight:600}
+.lh-card-tags{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
+.lh-card-tag{font-size:10px;font-weight:700;letter-spacing:0.5px;padding:3px 10px;border-radius:100px;text-transform:uppercase}
+.lh-card-duration{position:relative;z-index:2;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:0.8px;color:rgba(255,255,255,0.4);margin-bottom:22px}
+.lh-card-duration::before{content:'⏱';font-size:13px}
+.lh-card-cta{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:50px;font-size:13px;font-weight:800;letter-spacing:0.5px;color:#fff;transition:all .25s;overflow:hidden;margin-top:auto;text-decoration:none}
+.lh-card-cta::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent);animation:lh-shimmer 2.5s infinite}
+
+/* ─── WHY SECTION ─── */
+.lh-why{position:relative;z-index:5;padding:90px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.lh-why-visual{position:relative;display:flex;align-items:center;justify-content:center;height:480px}
+.lh-why-orb{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(ellipse at 40% 40%,rgba(37,99,235,0.35) 0%,rgba(0,100,200,0.15) 40%,transparent 70%);filter:blur(40px)}
+.lh-why-ring{position:absolute;width:380px;height:380px;border-radius:50%;border:.5px solid rgba(0,180,255,0.12);animation:lh-spin 20s linear infinite}
+.lh-why-ring::before{content:'';position:absolute;width:10px;height:10px;background:var(--cyan);border-radius:50%;top:-5px;left:50%;box-shadow:0 0 14px var(--cyan),0 0 28px rgba(0,212,255,0.5)}
+.lh-why-ring2{position:absolute;width:300px;height:300px;border-radius:50%;border:.5px solid rgba(124,58,237,0.1);animation:lh-spin 14s linear infinite reverse}
+.lh-why-ring2::after{content:'';position:absolute;width:7px;height:7px;background:#8b5cf6;border-radius:50%;bottom:-3.5px;right:30%;box-shadow:0 0 10px #7c3aed}
+@keyframes lh-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.lh-why-center{position:relative;z-index:2;width:180px;height:180px;background:rgba(11,16,37,0.9);border:.5px solid var(--border-blue);border-radius:24px;backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 0 40px rgba(37,99,235,0.2)}
+.lh-why-center-num{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;background:linear-gradient(120deg,#00d4ff,#2563eb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.lh-why-center-lbl{font-size:11px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,0.4);text-transform:uppercase;text-align:center;line-height:1.4}
+.lh-why-float{position:absolute;background:rgba(11,16,37,0.85);border:.5px solid var(--border-blue);backdrop-filter:blur(16px);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:11px;animation:lh-float 4s ease-in-out infinite}
+@keyframes lh-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.lh-why-float-1{top:40px;left:-10px;animation-delay:0s}
+.lh-why-float-2{bottom:60px;right:-20px;animation-delay:1.4s}
+.lh-why-float-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.lh-why-float-1 .lh-why-float-icon{background:linear-gradient(135deg,#1d4ed8,#00b4d8);box-shadow:0 0 16px rgba(0,180,255,0.4)}
+.lh-why-float-2 .lh-why-float-icon{background:linear-gradient(135deg,#c8860a,#f0c040);box-shadow:0 0 16px rgba(240,180,41,0.4)}
+.lh-why-float-txt{font-size:12px;color:rgba(255,255,255,0.9);font-weight:700;line-height:1.3}
+.lh-why-float-sub{font-size:10px;color:var(--text-muted);font-weight:500}
+.lh-why-content{}
+.lh-why-list{display:flex;flex-direction:column;gap:22px;margin-top:36px}
+.lh-why-item{display:flex;gap:16px;align-items:flex-start}
+.lh-why-item-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;background:rgba(37,99,235,0.12);border:.5px solid rgba(0,180,255,0.2)}
+.lh-why-item-body{}
+.lh-why-item-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:5px}
+.lh-why-item-desc{font-size:13px;color:var(--text-muted);line-height:1.7}
+
+/* ─── METHOD SECTION ─── */
+.lh-method{position:relative;z-index:5;padding:90px 60px;text-align:center}
+.lh-method-header{margin-bottom:60px}
+.lh-method-header .lh-sec-label{justify-content:center}
+.lh-method-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border-blue);border:.5px solid var(--border-blue);border-radius:20px;overflow:hidden}
+.lh-step{background:var(--bg-card);padding:40px 28px;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;transition:background .2s}
+.lh-step:hover{background:#0e1530}
+.lh-step-num{font-family:'Syne',sans-serif;font-size:11px;font-weight:800;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-bottom:16px;opacity:.7}
+.lh-step-icon{font-size:36px;margin-bottom:16px;display:block}
+.lh-step-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:#fff;margin-bottom:10px}
+.lh-step-desc{font-size:13px;color:var(--text-muted);line-height:1.7}
+.lh-step-arrow{position:absolute;top:50%;right:-14px;transform:translateY(-50%);z-index:2;width:28px;height:28px;background:rgba(11,16,37,1);border:.5px solid var(--border-blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--cyan)}
+.lh-step:last-child .lh-step-arrow{display:none}
+
+/* ─── TESTIMONIALS ─── */
+.lh-testi{position:relative;z-index:5;padding:90px 60px}
+.lh-testi-header{margin-bottom:52px}
+.lh-testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.lh-testi-card{background:rgba(11,16,37,0.7);border:.5px solid var(--border-blue);border-radius:18px;padding:28px;backdrop-filter:blur(16px);transition:border-color .2s,transform .2s}
+.lh-testi-card:hover{border-color:rgba(0,180,255,0.35);transform:translateY(-3px)}
+.lh-testi-quote{font-size:32px;font-weight:800;color:rgba(0,212,255,0.2);font-family:'Syne',sans-serif;line-height:.7;margin-bottom:14px;display:block}
+.lh-testi-text{font-size:13.5px;color:rgba(255,255,255,0.7);line-height:1.75;margin-bottom:20px;font-style:italic}
+.lh-testi-author{display:flex;align-items:center;gap:12px}
+.lh-testi-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#1d4ed8,#00b4d8);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.lh-testi-name{font-size:13px;font-weight:700;color:#fff}
+.lh-testi-role{font-size:11px;color:var(--text-muted);margin-top:2px}
+.lh-testi-stars{color:#f0b429;font-size:12px;margin-bottom:16px;letter-spacing:2px}
+
+/* ─── CTA SECTION ─── */
+.lh-cta{position:relative;z-index:5;padding:90px 60px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.lh-cta-inner{max-width:700px;position:relative}
+.lh-cta-glow{position:absolute;width:500px;height:300px;background:radial-gradient(ellipse at 50% 50%,rgba(37,99,235,0.2) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);filter:blur(60px);pointer-events:none}
+.lh-cta-title{font-family:'Syne',sans-serif;font-size:clamp(32px,4.5vw,54px);font-weight:800;letter-spacing:-1.5px;color:#fff;line-height:1.05;margin-bottom:16px}
+.lh-cta-title em{font-style:normal;background:linear-gradient(120deg,#00d4ff,#2563eb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.lh-cta-sub{font-size:16px;color:var(--text-muted);line-height:1.75;margin-bottom:40px}
+.lh-cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.lh-cta-trust{margin-top:28px;font-size:12px;color:rgba(255,255,255,0.3);display:flex;align-items:center;gap:8px;justify-content:center}
+.lh-cta-trust::before,.lh-cta-trust::after{content:'';width:40px;height:.5px;background:rgba(255,255,255,0.1)}
+
+/* ─── FOOTER ─── */
+.lh-footer{position:relative;z-index:5;border-top:.5px solid var(--border-blue);padding:60px 60px 40px;background:rgba(5,6,15,0.8)}
+.lh-footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:50px;margin-bottom:50px}
+.lh-footer-brand .lh-logo{margin-bottom:16px;display:inline-flex}
+.lh-footer-brand p{font-size:13px;color:var(--text-muted);line-height:1.75;max-width:260px;margin-bottom:20px}
+.lh-footer-social{display:flex;gap:10px}
+.lh-footer-social a{width:36px;height:36px;background:rgba(255,255,255,0.05);border:.5px solid rgba(255,255,255,0.1);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);text-decoration:none;font-size:14px;transition:all .2s}
+.lh-footer-social a:hover{background:rgba(0,180,255,0.1);border-color:var(--border-blue);color:#fff}
+.lh-footer-col h4{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:20px}
+.lh-footer-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.lh-footer-col ul li a{font-size:13px;color:var(--text-muted);text-decoration:none;transition:color .2s}
+.lh-footer-col ul li a:hover{color:#fff}
+.lh-footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:.5px solid rgba(255,255,255,0.05)}
+.lh-footer-copy{font-size:12px;color:var(--text-dim)}
+.lh-footer-legal{display:flex;gap:24px}
+.lh-footer-legal a{font-size:12px;color:var(--text-dim);text-decoration:none;transition:color .2s}
+.lh-footer-legal a:hover{color:rgba(255,255,255,0.6)}
+
+/* ─── DIVIDER ─── */
+.lh-divider{width:100%;height:.5px;background:linear-gradient(90deg,transparent,rgba(0,200,255,0.18),transparent);margin:0 60px;width:calc(100% - 120px)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1100px){
+  .lh-prog-grid{grid-template-columns:1fr 1fr}
+  .lh-method-steps{grid-template-columns:repeat(2,1fr)}
+  .lh-step:nth-child(2) .lh-step-arrow,.lh-step:nth-child(4) .lh-step-arrow{display:none}
+  .lh-footer-top{grid-template-columns:1fr 1fr}
+  .lh-why{grid-template-columns:1fr}
+  .lh-why-visual{display:none}
+}
+@media(max-width:768px){
+  .lh-nav{padding:0 20px}
+  .lh-nav-links{display:none}
+  .lh-hero{padding:60px 20px 50px}
+  .lh-stats{margin:0 20px 60px;flex-wrap:wrap}
+  .lh-stat{min-width:50%;border-right:.5px solid var(--border-blue)}
+  .lh-programs{padding:0 20px 60px}
+  .lh-prog-grid{grid-template-columns:1fr}
+  .lh-why{padding:60px 20px}
+  .lh-method{padding:60px 20px}
+  .lh-method-steps{grid-template-columns:1fr;gap:0}
+  .lh-step:nth-child(n) .lh-step-arrow{display:none}
+  .lh-testi{padding:60px 20px}
+  .lh-testi-grid{grid-template-columns:1fr}
+  .lh-cta{padding:60px 20px}
+  .lh-footer{padding:50px 20px 30px}
+  .lh-footer-top{grid-template-columns:1fr}
+  .lh-footer-bottom{flex-direction:column;gap:14px;text-align:center}
+  .lh-divider{margin:0 20px;width:calc(100% - 40px)}
+}
+</style>
+</head>
+<body>
+
+<div class="lh-bg"></div>
+<div class="lh-grid"></div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="lh-nav">
+  <a href="#" class="lh-logo">
+    <div class="lh-logo-icon">🦸</div>
+    <div>
+      <div class="lh-logo-text">Hero Universe</div>
+      <div class="lh-logo-sub">by Learning Heroes</div>
+    </div>
+  </a>
+
+  <div class="lh-nav-links">
+    <a href="#">Programas</a>
+    <a href="#">Método</a>
+    <a href="#">Comunidad</a>
+    <a href="#">Quiénes somos</a>
+    <a href="#">Testimonios</a>
+  </div>
+
+  <div class="lh-nav-cta">
+    <a href="#" class="lh-btn-login">Iniciar sesión</a>
+    <a href="#" class="lh-btn-enter">Acceder ahora →</a>
+  </div>
+</nav>
+
+<!-- ═══ TICKER ═══ -->
+<div class="lh-ticker">
+  <div class="lh-ticker-track">
+    <span class="lh-tick-item">🚀 <em>+600.000 personas</em> formadas en tecnologías disruptivas</span>
+    <span class="lh-tick-sep">✦</span>
+    <span class="lh-tick-item">🤖 <em>IA Heroes</em> — Domina la Inteligencia Artificial en 8 meses</span>
+    <span class="lh-tick-sep">✦</span>
+    <span class="lh-tick-item">₿ <em>Crypto Heroes</em> — Invierte como un profesional en el mercado cripto</span>
+    <span class="lh-tick-sep">✦</span>
+    <span class="lh-tick-item">📈 <em>Trading Heroes Pro</em> — Opera en mercados sin arriesgar tu capital</span>
+    <span class="lh-tick-sep">✦</span>
+    <span class="lh-tick-item">🌍 La mayor comunidad hispanohablante de <em>tecnología disruptiva</em></span>
+    <span class="lh-tick-sep">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span class="lh-tick-item">🚀 <em>+600.000 personas</em> formadas en tecnologías disruptivas</span>
+    <span class="lh-tick-sep">✦</span>
+    <span class="lh-tick-item">🤖 <em>IA Heroes</em> — Domina la Inteligencia Artificial en 8 meses</span>
+    <span class="lh-tick-sep">✦</span>
+    <span class="lh-tick-item">₿ <em>Crypto Heroes</em> — Invierte como un profesional en el mercado cripto</span>
+    <span class="lh-tick-sep">✦</span>
+    <span class="lh-tick-item">📈 <em>Trading Heroes Pro</em> — Opera en mercados sin arriesgar tu capital</span>
+    <span class="lh-tick-sep">✦</span>
+    <span class="lh-tick-item">🌍 La mayor comunidad hispanohablante de <em>tecnología disruptiva</em></span>
+    <span class="lh-tick-sep">✦</span>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="lh-hero">
+  <div class="lh-hero-badge">
+    <div class="lh-badge-dot"></div>
+    <span>Plataforma de formación disruptiva #1 en habla hispana</span>
+  </div>
+
+  <h1 class="lh-hero-title">
+    De <em>cero</em> a<br>
+    <em>héroe</em> en la<br>
+    nueva economía
+  </h1>
+
+  <p class="lh-hero-sub">
+    Acelera tu <strong>productividad, ingresos y valor de mercado</strong> con el método
+    <strong>From Zero to Hero</strong>. Aprende IA, Criptomonedas y Trading con los mejores expertos.
+  </p>
+
+  <div class="lh-hero-actions">
+    <a href="#programas" class="lh-btn-primary">🚀 Explorar programas</a>
+    <a href="#" class="lh-btn-outline">▶ Ver cómo funciona</a>
+  </div>
+</section>
+
+<!-- ═══ STATS BAR ═══ -->
+<div class="lh-stats" id="stats">
+  <div class="lh-stat">
+    <span class="lh-stat-num"><em>+600K</em></span>
+    <span class="lh-stat-lbl">Alumnos formados</span>
+  </div>
+  <div class="lh-stat">
+    <span class="lh-stat-num"><em>3</em></span>
+    <span class="lh-stat-lbl">Programas universitarios</span>
+  </div>
+  <div class="lh-stat">
+    <span class="lh-stat-num"><em>8</em></span>
+    <span class="lh-stat-lbl">Meses por programa</span>
+  </div>
+  <div class="lh-stat">
+    <span class="lh-stat-num"><em>4.9★</em></span>
+    <span class="lh-stat-lbl">Valoración media</span>
+  </div>
+</div>
+
+<!-- ═══ PROGRAMS ═══ -->
+<section class="lh-programs" id="programas">
+  <div class="lh-programs-header">
+    <div class="lh-sec-label">Nuestros programas</div>
+    <h2 class="lh-sec-title">Elige tu camino <em>héroe</em></h2>
+    <p class="lh-sec-desc">Tres programas de alto nivel diseñados para convertirte en un experto de las tecnologías que están transformando el mundo.</p>
+  </div>
+
+  <div class="lh-prog-grid">
+
+    <!-- IA HEROES -->
+    <a href="#" class="lh-card lh-card-ia">
+      <div class="lh-card-bg"></div>
+      <div class="lh-card-circuit"></div>
+      <div class="lh-card-shimmer"></div>
+      <div class="lh-card-badge">
+        <div class="lh-card-badge-dot"></div>
+        IA Heroes — Activo
+      </div>
+      <span class="lh-card-icon">🤖</span>
+      <h3 class="lh-card-title"><em>IA</em> Heroes</h3>
+      <div class="lh-card-subtitle">Máster en Inteligencia Artificial</div>
+      <p class="lh-card-desc">
+        En <strong>8 meses</strong> construirás las habilidades, herramientas y proyectos que te posicionan en la era de la IA. Aprende a crear agentes, desarrollar aplicaciones sin código y monetizar lo que construyes.
+      </p>
+      <div class="lh-card-tags">
+        <span class="lh-card-tag">ChatGPT Avanzado</span>
+        <span class="lh-card-tag">Agentes IA</span>
+        <span class="lh-card-tag">Automatización</span>
+        <span class="lh-card-tag">No-Code</span>
+        <span class="lh-card-tag">Prompt Engineering</span>
+      </div>
+      <div class="lh-card-duration">8 meses · Modalidad en vivo + grabaciones</div>
+      <span class="lh-card-cta">Acceder al programa →</span>
+    </a>
+
+    <!-- CRYPTO HEROES -->
+    <a href="#" class="lh-card lh-card-crypto">
+      <div class="lh-card-bg"></div>
+      <div class="lh-card-circuit"></div>
+      <div class="lh-card-shimmer"></div>
+      <div class="lh-card-badge">
+        <div class="lh-card-badge-dot"></div>
+        Crypto Heroes — Activo
+      </div>
+      <span class="lh-card-icon">₿</span>
+      <h3 class="lh-card-title"><em>Crypto</em> Heroes</h3>
+      <div class="lh-card-subtitle">Máster en Criptomonedas</div>
+      <p class="lh-card-desc">
+        Domina el universo cripto desde cero. Entiende la historia de Bitcoin, desarrolla una <strong>mentalidad inversora sólida</strong> y conviértete en un experto capaz de invertir, analizar mercados y gestionar portfolios profesionalmente.
+      </p>
+      <div class="lh-card-tags">
+        <span class="lh-card-tag">Bitcoin & Ethereum</span>
+        <span class="lh-card-tag">DeFi</span>
+        <span class="lh-card-tag">NFTs</span>
+        <span class="lh-card-tag">Web3</span>
+        <span class="lh-card-tag">Gestión de riesgo</span>
+      </div>
+      <div class="lh-card-duration">8 meses · Actualización continua</div>
+      <span class="lh-card-cta">Acceder al programa →</span>
+    </a>
+
+    <!-- TRADING HEROES PRO -->
+    <a href="#" class="lh-card lh-card-trading">
+      <div class="lh-card-bg"></div>
+      <div class="lh-card-circuit"></div>
+      <div class="lh-card-shimmer"></div>
+      <div class="lh-card-badge">
+        <div class="lh-card-badge-dot"></div>
+        Trading Heroes — Activo
+      </div>
+      <span class="lh-card-icon">📈</span>
+      <h3 class="lh-card-title"><em>Trading</em> Heroes Pro</h3>
+      <div class="lh-card-subtitle">Programa Universitario en Trading</div>
+      <p class="lh-card-desc">
+        Opera en mercados como un verdadero profesional con estrategias probadas que <strong>generan resultados reales</strong> sin necesidad de arriesgar tu propio capital, gracias a las cuentas fondeadas.
+      </p>
+      <div class="lh-card-tags">
+        <span class="lh-card-tag">Trading Algorítmico</span>
+        <span class="lh-card-tag">Cuentas Fondeadas</span>
+        <span class="lh-card-tag">Análisis técnico</span>
+        <span class="lh-card-tag">FOREX</span>
+        <span class="lh-card-tag">Índices & Materias primas</span>
+      </div>
+      <div class="lh-card-duration">8 meses · 5 intensivo + 3 avanzado</div>
+      <span class="lh-card-cta">Acceder al programa →</span>
+    </a>
+
+  </div>
+</section>
+
+<div class="lh-divider"></div>
+
+<!-- ═══ WHY US ═══ -->
+<section class="lh-why">
+  <div class="lh-why-visual" aria-hidden="true">
+    <div class="lh-why-orb"></div>
+    <div class="lh-why-ring"></div>
+    <div class="lh-why-ring2"></div>
+    <div class="lh-why-center">
+      <div class="lh-why-center-num">+600K</div>
+      <div class="lh-why-center-lbl">Héroes<br>formados</div>
+    </div>
+    <div class="lh-why-float lh-why-float-1">
+      <div class="lh-why-float-icon">🤖</div>
+      <div>
+        <div class="lh-why-float-txt">IA en producción</div>
+        <div class="lh-why-float-sub">Proyectos reales desde día 1</div>
+      </div>
+    </div>
+    <div class="lh-why-float lh-why-float-2">
+      <div class="lh-why-float-icon">🏆</div>
+      <div>
+        <div class="lh-why-float-txt">Certificación universitaria</div>
+        <div class="lh-why-float-sub">Reconocimiento internacional</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lh-why-content">
+    <div class="lh-sec-label">Por qué elegirnos</div>
+    <h2 class="lh-sec-title">La formación que <em>transforma</em> tu carrera</h2>
+    <p class="lh-sec-desc">No somos una academia tradicional. Somos el lugar donde se forman los líderes de la era exponencial.</p>
+
+    <div class="lh-why-list">
+      <div class="lh-why-item">
+        <div class="lh-why-item-icon">🎯</div>
+        <div class="lh-why-item-body">
+          <div class="lh-why-item-title">Aprendizaje orientado a resultados</div>
+          <div class="lh-why-item-desc">Cada módulo está diseñado para generar impacto real en tu productividad e ingresos, no solo conocimiento teórico.</div>
+        </div>
+      </div>
+      <div class="lh-why-item">
+        <div class="lh-why-item-icon">👥</div>
+        <div class="lh-why-item-body">
+          <div class="lh-why-item-title">Comunidad activa de héroes</div>
+          <div class="lh-why-item-desc">Únete a la mayor comunidad hispanohablante de tecnología disruptiva. Networking, colaboración y apoyo constante.</div>
+        </div>
+      </div>
+      <div class="lh-why-item">
+        <div class="lh-why-item-icon">🎓</div>
+        <div class="lh-why-item-body">
+          <div class="lh-why-item-title">Certificación con valor real</div>
+          <div class="lh-why-item-desc">Obtén una certificación emitida por Learning Heroes como centro universitario afiliado a Western Europe University.</div>
+        </div>
+      </div>
+      <div class="lh-why-item">
+        <div class="lh-why-item-icon">⚡</div>
+        <div class="lh-why-item-body">
+          <div class="lh-why-item-title">Contenido actualizado en tiempo real</div>
+          <div class="lh-why-item-desc">Las tecnologías cambian cada semana. Nosotros también. Tu acceso incluye todas las actualizaciones del programa.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="lh-divider"></div>
+
+<!-- ═══ METHOD ═══ -->
+<section class="lh-method">
+  <div class="lh-method-header">
+    <div class="lh-sec-label">Nuestro método</div>
+    <h2 class="lh-sec-title">El método <em>From Zero to Hero</em></h2>
+    <p class="lh-sec-desc" style="margin:0 auto">Cuatro fases diseñadas para llevarte de cero conocimiento a experto aplicado, paso a paso.</p>
+  </div>
+
+  <div class="lh-method-steps">
+    <div class="lh-step">
+      <div class="lh-step-num">Fase 01</div>
+      <span class="lh-step-icon">🌱</span>
+      <div class="lh-step-title">Fundamentos</div>
+      <p class="lh-step-desc">Construyes las bases sólidas del área elegida con claridad y sin abrumar. Desde cero, a tu ritmo.</p>
+      <div class="lh-step-arrow">→</div>
+    </div>
+    <div class="lh-step">
+      <div class="lh-step-num">Fase 02</div>
+      <span class="lh-step-icon">🔧</span>
+      <div class="lh-step-title">Aplicación</div>
+      <p class="lh-step-desc">Pones en práctica con proyectos reales, casos de uso concretos y ejercicios guiados por expertos.</p>
+      <div class="lh-step-arrow">→</div>
+    </div>
+    <div class="lh-step">
+      <div class="lh-step-num">Fase 03</div>
+      <span class="lh-step-icon">🚀</span>
+      <div class="lh-step-title">Especialización</div>
+      <p class="lh-step-desc">Profundizas en las herramientas y estrategias avanzadas que te diferencian en el mercado laboral.</p>
+      <div class="lh-step-arrow">→</div>
+    </div>
+    <div class="lh-step">
+      <div class="lh-step-num">Fase 04</div>
+      <span class="lh-step-icon">🏆</span>
+      <div class="lh-step-title">Monetización</div>
+      <p class="lh-step-desc">Aprendes a convertir tu conocimiento en ingresos reales: emprendimiento, empleabilidad o inversión.</p>
+      <div class="lh-step-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<div class="lh-divider"></div>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="lh-testi" id="testimonios">
+  <div class="lh-testi-header">
+    <div class="lh-sec-label">Testimonios</div>
+    <h2 class="lh-sec-title">Lo que dicen nuestros <em>héroes</em></h2>
+  </div>
+
+  <div class="lh-testi-grid">
+
+    <div class="lh-testi-card">
+      <div class="lh-testi-stars">★★★★★</div>
+      <span class="lh-testi-quote">"</span>
+      <p class="lh-testi-text">Pasé de no saber nada de IA a automatizar todos mis procesos de trabajo. Ahora ofrezco servicios de automatización a empresas y genero ingresos que nunca imaginé.</p>
+      <div class="lh-testi-author">
+        <div class="lh-testi-avatar">👤</div>
+        <div>
+          <div class="lh-testi-name">Carlos M.</div>
+          <div class="lh-testi-role">IA Heroes · Consultor independiente</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lh-testi-card">
+      <div class="lh-testi-stars">★★★★★</div>
+      <span class="lh-testi-quote">"</span>
+      <p class="lh-testi-text">Crypto Heroes me dio la base que necesitaba para entender el mercado de verdad. Ya no invierto por intuición, sino con criterio y estrategia. Un antes y un después.</p>
+      <div class="lh-testi-author">
+        <div class="lh-testi-avatar" style="background:linear-gradient(135deg,#c8860a,#f0c040)">👤</div>
+        <div>
+          <div class="lh-testi-name">Laura P.</div>
+          <div class="lh-testi-role">Crypto Heroes · Inversora activa</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lh-testi-card">
+      <div class="lh-testi-stars">★★★★★</div>
+      <span class="lh-testi-quote">"</span>
+      <p class="lh-testi-text">Con Trading Heroes Pro obtuve mi primera cuenta fondeada a los 4 meses. La metodología es brutal: paso a paso, sin riesgos con tu propio dinero. Totalmente recomendado.</p>
+      <div class="lh-testi-author">
+        <div class="lh-testi-avatar" style="background:linear-gradient(135deg,#5b21b6,#8b5cf6)">👤</div>
+        <div>
+          <div class="lh-testi-name">Andrés R.</div>
+          <div class="lh-testi-role">Trading Heroes Pro · Trader fondeado</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lh-testi-card">
+      <div class="lh-testi-stars">★★★★★</div>
+      <span class="lh-testi-quote">"</span>
+      <p class="lh-testi-text">La comunidad de Learning Heroes vale tanto como el propio programa. El nivel de las personas que conocí y los proyectos que surgieron del networking es increíble.</p>
+      <div class="lh-testi-author">
+        <div class="lh-testi-avatar">👤</div>
+        <div>
+          <div class="lh-testi-name">María S.</div>
+          <div class="lh-testi-role">IA Heroes · Emprendedora digital</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lh-testi-card">
+      <div class="lh-testi-stars">★★★★★</div>
+      <span class="lh-testi-quote">"</span>
+      <p class="lh-testi-text">Trabajé 10 años en finanzas tradicionales y estaba perdido con el cripto. Crypto Heroes me puso al día en tiempo récord con un enfoque muy profesional y sin humo.</p>
+      <div class="lh-testi-author">
+        <div class="lh-testi-avatar" style="background:linear-gradient(135deg,#c8860a,#f0c040)">👤</div>
+        <div>
+          <div class="lh-testi-name">Roberto V.</div>
+          <div class="lh-testi-role">Crypto Heroes · Gestor de fondos</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lh-testi-card">
+      <div class="lh-testi-stars">★★★★★</div>
+      <span class="lh-testi-quote">"</span>
+      <p class="lh-testi-text">En 8 meses pasé de ser diseñadora gráfica a ofrecer servicios de automatización con IA a mis clientes. Duplicé mis tarifas y trabajo menos horas. Esto es real.</p>
+      <div class="lh-testi-author">
+        <div class="lh-testi-avatar">👤</div>
+        <div>
+          <div class="lh-testi-name">Sofía L.</div>
+          <div class="lh-testi-role">IA Heroes · Diseñadora + Automatizadora</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="lh-divider"></div>
+
+<!-- ═══ CTA ═══ -->
+<section class="lh-cta">
+  <div class="lh-cta-inner">
+    <div class="lh-cta-glow"></div>
+    <h2 class="lh-cta-title">¿Listo para ser un<br><em>héroe</em> de la nueva era?</h2>
+    <p class="lh-cta-sub">Más de 600.000 personas ya eligieron aprender con Learning Heroes. El único límite es no empezar.</p>
+    <div class="lh-cta-actions">
+      <a href="#programas" class="lh-btn-primary">🚀 Ver todos los programas</a>
+      <a href="#" class="lh-btn-outline">Iniciar sesión</a>
+    </div>
+    <div class="lh-cta-trust">Sin permanencia · Acceso inmediato · Garantía incluida</div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="lh-footer">
+  <div class="lh-footer-top">
+    <div class="lh-footer-brand">
+      <a href="#" class="lh-logo">
+        <div class="lh-logo-icon">🦸</div>
+        <div>
+          <div class="lh-logo-text">Hero Universe</div>
+          <div class="lh-logo-sub">by Learning Heroes</div>
+        </div>
+      </a>
+      <p>El centro universitario de referencia en tecnologías disruptivas. Formando pioneros en IA, Blockchain y Trading para la nueva economía global.</p>
+      <div class="lh-footer-social">
+        <a href="#" title="YouTube">▶</a>
+        <a href="#" title="Instagram">◉</a>
+        <a href="#" title="LinkedIn">in</a>
+        <a href="#" title="Twitter / X">𝕏</a>
+        <a href="#" title="Telegram">✈</a>
+      </div>
+    </div>
+
+    <div class="lh-footer-col">
+      <h4>Programas</h4>
+      <ul>
+        <li><a href="#">IA Heroes</a></li>
+        <li><a href="#">Crypto Heroes</a></li>
+        <li><a href="#">Trading Heroes Pro</a></li>
+        <li><a href="#">Todos los programas</a></li>
+      </ul>
+    </div>
+
+    <div class="lh-footer-col">
+      <h4>Plataforma</h4>
+      <ul>
+        <li><a href="#">Iniciar sesión</a></li>
+        <li><a href="#">Soporte al alumno</a></li>
+        <li><a href="#">Comunidad</a></li>
+        <li><a href="#">Certificaciones</a></li>
+      </ul>
+    </div>
+
+    <div class="lh-footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#">Quiénes somos</a></li>
+        <li><a href="#">Nuestros expertos</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lh-footer-bottom">
+    <div class="lh-footer-copy">© 2025 Learning Heroes. Todos los derechos reservados.</div>
+    <div class="lh-footer-legal">
+      <a href="#">Privacidad</a>
+      <a href="#">Términos y condiciones</a>
+      <a href="#">Cookies</a>
+      <a href="#">Aviso legal</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
